@@ -25,3 +25,8 @@ Thumbs.db
 node_modules/
 .env
 dist/
+
+
+# The "codesail-*/" rule above must not hide the two application folders
+!codesail-backend/
+!codesail-frontend/
