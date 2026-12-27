@@ -1,4 +1,4 @@
-# Member 5: authentication and student security
+# Authentication and student security
 
 Report and integration handoff. Branch: `feature/auth-security`.
 
@@ -40,7 +40,7 @@ Report and integration handoff. Branch: `feature/auth-security`.
 | `codesail-backend/src/utils/password.ts` | New: bcrypt helpers (cost 12, as in the seed) |
 | `codesail-backend/src/validation/authSchemas.ts` | New: request validation |
 | `codesail-backend/tests/auth/*` | New: 48 tests |
-| `codesail-backend/docs/MEMBER5_AUTH.md` | New: this document |
+| `codesail-backend/docs/AUTH_HANDOFF.md` | New: this document |
 | `codesail-backend/package.json` | Added the `test` script only. No dependency changes |
 | `.gitignore` | **Shared file.** Added `!codesail-backend/` and `!codesail-frontend/`. The existing `codesail-*/` rule was hiding every new file in both folders from git, for all members |
 
@@ -233,7 +233,7 @@ Expired rows are replaced when the same user asks again; a periodic `deleteMany`
 
 Recommended, separate: `tokenVersion Int @default(0)` on `User`, so a password change can revoke issued JWTs.
 
-After the migration, Member 5 adds this store (not yet compiled, since the model does not exist):
+After the migration, the auth module needs this store (not yet compiled, since the model does not exist):
 
 ```ts
 export const prismaResetTokenStore: ResetTokenStore = {
@@ -432,7 +432,7 @@ After Member 4 registers the routes:
 |---|---|
 | Register five routes | Member 4 |
 | Fix `/batches` and the other items in 5.1 | Member 4 |
-| `PasswordResetToken` model and migration | Member 4, then Member 5 adds the store |
+| `PasswordResetToken` model and migration | Member 4, then the store is added to the auth module |
 | Email provider and credentials | Team decision |
 | Registration, profile, password and reset pages; route guards | Member 1 (guards: whoever owns `App.tsx`) |
 | `server.ts` error handler; rate limiting | Owner of shared files |
